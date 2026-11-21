@@ -20,10 +20,10 @@ const areas = [
     <div class="hero-copy">
       <p class="eyebrow animate-fade-in-up">José Familia · Ingeniería en Sistemas</p>
       <h1 id="hero-title" class="hero-title animate-fade-in-up" style="--stagger:1">
-        {title}<br /><em>aplicaciones</em><br />con propósito.
+        {title}<span class="hero-title-accent">aplicaciones.</span>
       </h1>
       {subtitle && <p class="hero-description animate-fade-in-up" style="--stagger:2">{subtitle}</p>}
-      <div class="flex flex-wrap gap-3 mt-8 animate-fade-in-up" style="--stagger:3">
+      <div class="hero-actions flex flex-wrap gap-3 mt-8 animate-fade-in-up" style="--stagger:3">
         {primaryCTA && <Button href={primaryCTA.link} size="lg">{primaryCTA.text}</Button>}
         {secondaryCTA && <Button href={secondaryCTA.link} variant="secondary" size="lg">{secondaryCTA.text}</Button>}
       </div>
@@ -34,7 +34,7 @@ const areas = [
         <span class="eyebrow">Del diseño al despliegue</span>
         <span class="focus-symbol" aria-hidden="true">{ '{ }' }</span>
       </div>
-      <h2 id="focus-panel-title">Las piezas que<br />me interesa conectar.</h2>
+      <h2 id="focus-panel-title">Desarrollo con visión de sistema.</h2>
       <dl class="focus-areas">
         {areas.map(area => (
           <div class="focus-area">

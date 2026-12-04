@@ -146,7 +146,7 @@ El proyecto académico [IaC Next.js Lab](labs/iac-nextjs-lab/README.md) se manti
 
 Su ficha `src/content/projects/iac-nextjs-lab.mdoc` utiliza la colección, las tarjetas y la galería existentes. Las capturas de `public/images/projects/iac-nextjs-lab/` proceden de la aplicación real en modo standalone local; no representan un clúster simulado. El archivo `CAPTURAS.md` de esa carpeta documenta su procedencia.
 
-El workflow `iac-lab.yml` prueba el paquete y el despliegue sobre un Minikube desechable en GitHub Actions. La publicación del portafolio conserva su integración GitHub–Vercel al actualizar `main`; este cambio no convierte Vercel en el entorno de ejecución de Minikube. El workflow existente llamado `Deploy to Vercel` ejecuta pruebas y build, mientras la integración de Vercel se encarga de publicar el commit. No se supone que ese workflow bloquee por sí mismo la publicación de Vercel.
+El workflow `iac-lab.yml` prueba el paquete y el despliegue sobre un Minikube desechable en GitHub Actions. La [ejecución de integración #2](https://github.com/Jose-Familia/Portfolio2026-Astro/actions/runs/47259067530) completó correctamente build, validación del proveedor, despliegue Docker/Minikube, convergencia, comprobación HTTP y destrucción. La publicación del portafolio conserva su integración GitHub–Vercel al actualizar `main`; este cambio no convierte Vercel en el entorno de ejecución de Minikube. El workflow existente llamado `Deploy to Vercel` ejecuta pruebas y build, mientras la integración de Vercel se encarga de publicar el commit. No se supone que ese workflow bloquee por sí mismo la publicación de Vercel.
 
 ## Actualización del portafolio
 

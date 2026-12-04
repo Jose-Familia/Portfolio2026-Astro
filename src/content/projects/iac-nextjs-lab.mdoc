@@ -2,13 +2,14 @@
 title: Laboratorio IaC con Next.js
 description: Laboratorio universitario de infraestructura como código con Next.js, Docker, Minikube y Terraform. Aplicación, recursos Kubernetes, automatización y prácticas documentadas.
 featured: true
-status: in-progress
+status: completed
 publishDate: 2026-12-03
 thumbnail: /images/projects/iac-nextjs-lab/dashboard.jpg
 images:
   - /images/projects/iac-nextjs-lab/overview.jpg
   - /images/projects/iac-nextjs-lab/terraform-explorer.jpg
   - /images/projects/iac-nextjs-lab/api-info.jpg
+  - /images/projects/iac-nextjs-lab/integration.jpg
 technologies:
   - Next.js
   - TypeScript
@@ -53,7 +54,9 @@ El acceso local utiliza un Service ClusterIP y port-forward. Varias réplicas en
 
 La galería muestra la aplicación real ejecutada desde su build de producción: una consulta al servidor, la respuesta de su API y la selección de Terraform en el explorador. El entorno de esas capturas es `local`, como indica la propia interfaz.
 
-La comprobación del clúster se realiza por separado con los comandos del laboratorio y el workflow de integración. Sus resultados deben consultarse en GitHub Actions; las imágenes de la aplicación no se presentan como pruebas de Pods ejecutándose.
+La integración sobre Minikube también fue comprobada en GitHub Actions: construcción y carga de la imagen, plan y aplicación de Terraform, API con entorno `minikube`, convergencia del estado y destrucción del entorno. La última captura de la galería muestra el resultado real de esa ejecución.
+
+[Consultar la ejecución completa de integración](https://github.com/Jose-Familia/Portfolio2026-Astro/actions/runs/47259067530).
 
 ## Prácticas y documentación
 

@@ -22,7 +22,7 @@ Versiones usadas: Node.js 24.22.3, npm 11.19.1, Next.js 16.5.0, React/React DOM 
 
 La prueba de variables usó el entorno explícito `verificacion-standalone`, versión `runtime-check` y un mensaje de comprobación. No inyectó valores para fingir un Pod real ni demuestra que se haya desplegado Kubernetes.
 
-## Comprobaciones pendientes en el equipo del usuario
+## Limitaciones de la comprobación local inicial
 
 | Comprobación | Estado y motivo |
 | --- | --- |
@@ -40,3 +40,19 @@ El servidor standalone probado utiliza los mismos archivos de aplicación que co
 ## Publicación y evidencias posteriores
 
 La ficha del portafolio utiliza capturas del mismo artefacto standalone, ejecutado en modo `local`. La procedencia está documentada en `public/images/projects/iac-nextjs-lab/CAPTURAS.md` del repositorio raíz. El workflow `IaC Lab integration` realiza una validación separada sobre un clúster desechable de GitHub Actions; su estado y diagnósticos se consultan en la ejecución correspondiente, sin asumir éxito por el mero hecho de que exista el workflow.
+
+## Validación remota completada
+
+El 3 de diciembre de 2026 se ejecutó el laboratorio completo en un runner desechable de GitHub Actions. La ejecución terminó con resultado **success**:
+
+- Ejecución: https://github.com/Jose-Familia/Portfolio2026-Astro/actions/runs/47259067530
+- Commit de aplicación verificado: `cdd87789a6b35a59a4b125092b505191301a8c47`.
+- Instalación, cuatro pruebas del flujo, compilación y TypeScript: correctos.
+- `terraform validate` con el proveedor real: correcto.
+- Construcción de la imagen Docker, arranque Minikube y carga de la imagen: correctos.
+- Plan y aplicación de los cuatro recursos: correctos.
+- Segundo plan sin cambios: convergencia comprobada.
+- Prueba HTTP con `EXPECT_ENV=minikube`: correcta, con datos reales del Pod, namespace y nodo.
+- Destrucción de recursos y eliminación del clúster: correctas.
+
+Esta comprobación remota complementa las limitaciones iniciales indicadas arriba. No valida el hardware particular del usuario ni sustituye las prácticas manuales de escalado, drift, recuperación y reversión. La comprobación visual móvil continúa pendiente.

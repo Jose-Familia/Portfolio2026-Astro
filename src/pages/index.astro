@@ -56,7 +56,7 @@ const technologies = [
         <div class="grid md:grid-cols-2 gap-8">
           {featuredProjects.map((project,index)=>(
             <a href={`/proyectos/${project.slug}`} class="home-project group animate-fade-in-up" style={`--stagger:${index}`}>
-              <div class="home-project-cover">{project.data.thumbnail && <img src={project.data.thumbnail} alt={`Vista previa de ${project.data.title}`} width="1440" height="900" loading="lazy" decoding="async" />}</div>
+              <div class="home-project-cover" class:list={{'home-project-cover-diagram': project.data.status === 'design-only'}}>{project.data.thumbnail && <img src={project.data.thumbnail} alt={`Vista previa de ${project.data.title}`} width="1440" height="900" loading="lazy" decoding="async" />}</div>
               <div class="home-project-content"><p class="eyebrow mb-3">{project.data.technologies.slice(0,3).join(' · ')}</p><h3>{project.data.title}</h3><p>{project.data.description}</p><span class="editorial-link">Explorar proyecto</span></div>
             </a>
           ))}

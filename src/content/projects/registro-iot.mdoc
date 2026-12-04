@@ -1,0 +1,87 @@
+---
+title: Registro estudiantil IoT en AWS
+description: Diseño académico de una solución para registrar entrada y salida mediante carnet, consultar la asistencia en un portal y conservar los datos en MongoDB con reportes Excel asíncronos. Incluye arquitectura y documentación, sin implementación.
+featured: true
+status: design-only
+publishDate: 2026-12-04
+thumbnail: /images/projects/registro-iot/01_contexto.svg
+images:
+  - /images/projects/registro-iot/01_contexto.svg
+  - /images/projects/registro-iot/02_arquitectura_aws.svg
+  - /images/projects/registro-iot/03_portal_red.svg
+  - /images/projects/registro-iot/04_flujo_registro.svg
+  - /images/projects/registro-iot/05_estados_asistencia.svg
+  - /images/projects/registro-iot/06_modelo_datos.svg
+technologies:
+  - AWS IoT Core
+  - AWS Lambda
+  - MongoDB Atlas
+  - Amazon SQS
+  - Amazon S3
+  - Amazon Cognito
+tags:
+  - Cloud
+  - IoT
+  - Arquitectura
+links:
+  github: https://github.com/Jose-Familia/Registro_IoT_
+  case_study: https://github.com/Jose-Familia/Registro_IoT_/blob/main/Arquitectura_Registro_Estudiantil.md
+seo:
+  metaTitle: Registro estudiantil IoT en AWS · Diseño de arquitectura
+  metaDescription: Proyecto académico de arquitectura de soluciones con AWS, MongoDB y reportes Excel. Seis diagramas y documentación del diseño, sin desarrollo ni despliegue.
+---
+## La idea del proyecto
+
+Diseñé una propuesta de arquitectura cloud para registrar la entrada y salida de estudiantes al presentar su carnet al inicio y al final de la clase. El planteamiento reúne terminales IoT, almacenamiento en MongoDB, una interfaz de consulta para docentes y coordinación, y una salida de los registros a Excel.
+
+El trabajo corresponde a mi formación en Ingeniería en Sistemas Computacionales en UNAPEC. Mi rol se centró en el diseño de arquitectura, los flujos de información y la documentación. No incluyó programación, instalación de lectores ni despliegue de servicios.
+
+## Alcance y reconstrucción
+
+Esta versión reconstruye el proyecto desde su idea original: AWS, carnets, entrada y salida, MongoDB, consulta web y registros Excel. La fecha del proyecto universitario original no está documentada; esta ficha presenta la reconstrucción publicada en diciembre de 2026.
+
+RFID/NFC, MongoDB Atlas y los servicios concretos de AWS son supuestos y decisiones de esta reconstrucción. La documentación los distingue de los elementos recordados del diseño original. Los objetivos de disponibilidad, latencia y exportación son metas propuestas, pendientes de validación.
+
+## Del carnet al registro de asistencia
+
+- El terminal conserva la lectura y un identificador estable antes de transmitirla, para poder reenviarla si pierde conectividad.
+- AWS IoT Core autentica el dispositivo y una regla entrega los eventos a Amazon SQS.
+- Una función Lambda valida el carnet, la matrícula, el aula y la sesión; registra el resultado en MongoDB junto con el trabajo pendiente de exportación.
+- El terminal recibe una confirmación de aplicación después de guardar un resultado durable. Un acuse del transporte MQTT por sí solo no acredita la asistencia.
+- El portal permite consultar por fecha, sección, estudiante y estado, con permisos por rol y sección.
+
+El diseño contempla mensajes repetidos o fuera de orden. Cada evento conserva su identificador y la acción explícita de entrada o salida para evitar que un reintento produzca otra marca de asistencia.
+
+## MongoDB y Excel en paralelo
+
+La propuesta utiliza MongoDB como registro principal y una outbox para conservar la intención de exportar. Un proceso separado prepara los archivos Excel en S3 sin bloquear la recepción de nuevas lecturas.
+
+El paralelismo es asíncrono: el libro refleja un corte identificable de los datos y puede actualizarse después de una corrección. Esta decisión permite reintentar una exportación fallida y evita depender de dos escrituras simultáneas sin recuperación.
+
+## Acceso, seguridad y operación
+
+El portal propuesto se sirve mediante CloudFront y S3. Cognito, API Gateway y la lógica de consulta delimitan el acceso. Los diagramas separan la VPC de aplicación de MongoDB Atlas y describen la conectividad privada, los secretos y los permisos de cada componente.
+
+También se documentan el funcionamiento offline del terminal, el cierre de sesiones, las asistencias incompletas, la revisión manual y la auditoría. Presentar un carnet demuestra una interacción con el lector; no prueba por sí solo la identidad física ni la permanencia durante toda la clase.
+
+## Seis vistas del diseño
+
+La galería conserva los diagramas del repositorio en SVG, ampliables para consultar sus detalles:
+
+1. Contexto: estudiantes, terminales y salidas del sistema.
+2. Arquitectura AWS: ingesta, validación, MongoDB y Excel.
+3. Portal y red: acceso web, VPC y conexión con Atlas.
+4. Flujo de lectura: persistencia, confirmación y exportación.
+5. Estados de asistencia: entrada, salida y revisión.
+6. Modelo lógico de datos: colecciones y relaciones.
+
+Las imágenes representan el diseño propuesto. No son capturas de una aplicación funcionando. Los iconos AWS proceden del paquete oficial utilizado en el repositorio; su [fuente está documentada](https://github.com/Jose-Familia/Registro_IoT_/blob/main/diagramas/iconos/FUENTE.md).
+
+## Documentación y entregables
+
+- [Documento completo de arquitectura en PDF](https://github.com/Jose-Familia/Registro_IoT_/blob/main/Registro_Estudiantil_IoT_AWS_Arquitectura.pdf).
+- [Los seis diagramas en PDF](https://github.com/Jose-Familia/Registro_IoT_/blob/main/Registro_Estudiantil_IoT_AWS_Diagramas.pdf).
+- [Archivo editable de diagrams.net](https://github.com/Jose-Familia/Registro_IoT_/blob/main/diagramas/Registro_Estudiantil_AWS.drawio).
+- [Requisitos, decisiones y plan de validación](https://github.com/Jose-Familia/Registro_IoT_/blob/main/Arquitectura_Registro_Estudiantil.md).
+
+El resultado es un diseño documentado y revisable. La implementación y las pruebas físicas o cloud quedan como etapas futuras; no se presentan métricas de producción ni validaciones ejecutadas.

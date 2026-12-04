@@ -221,6 +221,8 @@ pre, code, kbd, samp {
 }
 .home-project-cover { overflow: hidden; aspect-ratio: 16 / 10; background: rgb(var(--color-surface-alt)); border-bottom: 1px solid rgb(var(--color-border)); }
 .home-project-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
+.home-project-cover-diagram { background: white; }
+.home-project-cover-diagram img { object-fit: contain; padding: 1rem; }
 .home-project:hover img { transform: scale(1.025); }
 .home-project-content { display: flex; flex: 1; flex-direction: column; padding: 1.5rem; }
 .home-project-content h3 { font-size: 1.375rem; line-height: 1.35; margin-bottom: .75rem; }

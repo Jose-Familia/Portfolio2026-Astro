@@ -13,7 +13,7 @@ const projects = defineCollection({
     description: z.string(),
     featured: z.boolean().default(false),
     status: z
-      .enum(["in-progress", "completed", "archived"])
+      .enum(["in-progress", "completed", "archived", "design-only"])
       .default("completed"),
     publishDate: z.coerce.date(),
     thumbnail: z.string().optional(),

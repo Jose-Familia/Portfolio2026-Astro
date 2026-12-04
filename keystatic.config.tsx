@@ -265,6 +265,7 @@ export default config({
           options: [
             { label: "En desarrollo", value: "in-progress" },
             { label: "Completado", value: "completed" },
+            { label: "Diseño documentado (sin implementación)", value: "design-only" },
             { label: "Archivado", value: "archived" },
           ],
           defaultValue: "completed",

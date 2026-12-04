@@ -1,16 +1,16 @@
 ---
-export interface Props { images: string[]; projectName: string; }
-const { images, projectName } = Astro.props;
+export interface Props { images: string[]; projectName: string; imageType?: 'captura' | 'diagrama'; }
+const { images, projectName, imageType = 'captura' } = Astro.props;
 ---
-<project-gallery class="block" data-project-name={projectName}>
+<project-gallery class="block" data-project-name={projectName} data-image-type={imageType}>
   <div class="grid gap-4 sm:grid-cols-2">
     {images.map((image, index) => (
-      <button type="button" class="group overflow-hidden rounded-xl border border-line cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" data-gallery-image={image} aria-label={`Ampliar captura ${index + 1} de ${projectName}`}>
-        <img src={image} alt={`${projectName}, captura ${index + 1}`} class="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" />
+      <button type="button" class="group overflow-hidden rounded-xl border border-line cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" data-gallery-image={image} aria-label={`Ampliar ${imageType} ${index + 1} de ${projectName}`}>
+        <img src={image} alt={`${projectName}, ${imageType} ${index + 1}`} class:list={['w-full aspect-video transition-transform duration-300 group-hover:scale-[1.02]', imageType === 'diagrama' ? 'object-contain bg-white p-3' : 'object-cover']} loading="lazy" />
       </button>
     ))}
   </div>
-  <dialog class="gallery-dialog fixed inset-0 w-[96vw] max-w-6xl max-h-[94dvh] rounded-2xl p-4 bg-neutral-950 text-white" aria-label={`Capturas de ${projectName}`}>
+  <dialog class="gallery-dialog fixed inset-0 w-[96vw] max-w-6xl max-h-[94dvh] rounded-2xl p-4 bg-neutral-950 text-white" aria-label={`${imageType === 'diagrama' ? 'Diagramas' : 'Capturas'} de ${projectName}`}>
     <div class="flex items-center justify-between gap-4 mb-4">
       <p data-gallery-caption aria-live="polite"></p>
       <button class="px-4 py-2 rounded-lg border border-neutral-600" type="button" data-gallery-close autofocus>Cerrar</button>
@@ -36,7 +36,7 @@ const { images, projectName } = Astro.props;
       const show = (index: number) => {
         current = (index + buttons.length) % buttons.length;
         image.src = buttons[current].dataset.galleryImage!;
-        image.alt = `${this.dataset.projectName}, captura ${current + 1}`;
+        image.alt = `${this.dataset.projectName}, ${this.dataset.imageType}, ${current + 1}`;
         this.querySelector('[data-gallery-caption]')!.textContent = `${this.dataset.projectName} · ${current + 1} / ${buttons.length}`;
       };
       buttons.forEach((button, index) => button.addEventListener('click', () => {

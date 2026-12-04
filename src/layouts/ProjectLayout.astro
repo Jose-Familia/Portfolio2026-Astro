@@ -20,7 +20,7 @@ export interface Props {
   technologies: string[];
   tags: string[];
   publishDate: Date;
-  status: 'in-progress' | 'completed' | 'archived';
+  status: 'in-progress' | 'completed' | 'archived' | 'design-only';
   links: {
     live?: string;
     github?: string;
@@ -48,12 +48,14 @@ const {
 } = Astro.props;
 
 const statusLabels = {
+  'design-only': 'Diseño documentado · Sin implementación',
   'in-progress': 'En desarrollo',
   'completed': 'Completado',
   'archived': 'Archivado',
 };
 
 const statusColors = {
+  'design-only': 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300',
   'in-progress': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
   'completed': 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
   'archived': 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400',
@@ -81,7 +83,7 @@ const statusColors = {
       <div class="max-w-3xl">
         <!-- Estado y fecha -->
         <div class="flex flex-wrap items-center gap-3 mb-4">
-          <span class={`inline-flex items-center px-3 py-1 text-xs font-medium rounded-full ${statusColors[status]}`}>
+          <span class={`inline-flex items-center px-3 py-1 text-sm font-medium rounded-full ${statusColors[status]}`}>
             {statusLabels[status]}
           </span>
           <span class="text-sm text-neutral-500">
@@ -110,7 +112,7 @@ const statusColors = {
           {links.github && (
             <Button href={links.github} variant="secondary" external>
               <Icon name="github" size={18} />
-              Ver código
+              {status === 'design-only' ? 'Ver documentación' : 'Ver código'}
             </Button>
           )}
         </div>
@@ -123,7 +125,7 @@ const statusColors = {
         <img
           src={thumbnail}
           alt={`Portada de ${title}`}
-          class="w-full aspect-project object-cover rounded-2xl shadow-soft-lg"
+          class:list={['w-full aspect-project rounded-2xl shadow-soft-lg', status === 'design-only' ? 'object-contain bg-white p-4' : 'object-cover']}
           loading="eager"
           transition:name={`project-image-${slug}`}
         />
@@ -143,7 +145,7 @@ const statusColors = {
           <!-- Tecnologías -->
           <div class="card p-6">
             <h3 class="text-sm font-semibold text-neutral-500 uppercase tracking-wide mb-4">
-              Tecnologías
+              {status === 'design-only' ? 'Tecnologías propuestas' : 'Tecnologías'}
             </h3>
             <div class="flex flex-wrap gap-2">
               {technologies.map((tech) => (
@@ -223,8 +225,8 @@ const statusColors = {
     <!-- Galería de imágenes -->
     {images.length > 0 && (
       <section class="container-main mt-16">
-        <h2 class="text-2xl font-semibold mb-8">Galería</h2>
-        <ProjectGallery images={images} projectName={title} />
+        <h2 class="text-2xl font-semibold mb-8">{status === 'design-only' ? 'Diagramas de arquitectura' : 'Galería'}</h2>
+        <ProjectGallery images={images} projectName={title} imageType={status === 'design-only' ? 'diagrama' : 'captura'} />
       </section>
     )}
     

@@ -1,17 +1,21 @@
 ---
 title: Registro estudiantil IoT en AWS
-description: Diseño académico de una solución para registrar entrada y salida mediante carnet, consultar la asistencia en un portal y conservar los datos en MongoDB con reportes Excel asíncronos. Incluye arquitectura y documentación, sin implementación.
+description: >-
+  Diseño académico de una solución para registrar entrada y salida mediante
+  carnet, consultar la asistencia en un portal y conservar los datos en MongoDB
+  con reportes Excel asíncronos. Incluye arquitectura y documentación, sin
+  implementación.
 featured: true
 status: design-only
-publishDate: 2026-12-04
-thumbnail: /images/projects/registro-iot/01_contexto.svg
+publishDate: 2026-03-12
+thumbnail: /images/projects/registro-iot/thumbnail.svg
 images:
-  - /images/projects/registro-iot/01_contexto.svg
-  - /images/projects/registro-iot/02_arquitectura_aws.svg
-  - /images/projects/registro-iot/03_portal_red.svg
-  - /images/projects/registro-iot/04_flujo_registro.svg
-  - /images/projects/registro-iot/05_estados_asistencia.svg
-  - /images/projects/registro-iot/06_modelo_datos.svg
+  - /images/projects/registro-iot/images/0.svg
+  - /images/projects/registro-iot/images/1.svg
+  - /images/projects/registro-iot/images/2.svg
+  - /images/projects/registro-iot/images/3.svg
+  - /images/projects/registro-iot/images/4.svg
+  - /images/projects/registro-iot/images/5.svg
 technologies:
   - AWS IoT Core
   - AWS Lambda
@@ -25,10 +29,14 @@ tags:
   - Arquitectura
 links:
   github: https://github.com/Jose-Familia/Registro_IoT_
-  case_study: https://github.com/Jose-Familia/Registro_IoT_/blob/main/Arquitectura_Registro_Estudiantil.md
+  case_study: >-
+    https://github.com/Jose-Familia/Registro_IoT_/blob/main/Arquitectura_Registro_Estudiantil.md
 seo:
   metaTitle: Registro estudiantil IoT en AWS · Diseño de arquitectura
-  metaDescription: Proyecto académico de arquitectura de soluciones con AWS, MongoDB y reportes Excel. Seis diagramas y documentación del diseño, sin desarrollo ni despliegue.
+  metaDescription: >-
+    Proyecto académico de arquitectura de soluciones con AWS, MongoDB y reportes
+    Excel. Seis diagramas y documentación del diseño, sin desarrollo ni
+    despliegue.
 ---
 ## La idea del proyecto
 
@@ -69,11 +77,11 @@ También se documentan el funcionamiento offline del terminal, el cierre de sesi
 La galería conserva los diagramas del repositorio en SVG, ampliables para consultar sus detalles:
 
 1. Contexto: estudiantes, terminales y salidas del sistema.
-2. Arquitectura AWS: ingesta, validación, MongoDB y Excel.
-3. Portal y red: acceso web, VPC y conexión con Atlas.
-4. Flujo de lectura: persistencia, confirmación y exportación.
-5. Estados de asistencia: entrada, salida y revisión.
-6. Modelo lógico de datos: colecciones y relaciones.
+1. Arquitectura AWS: ingesta, validación, MongoDB y Excel.
+1. Portal y red: acceso web, VPC y conexión con Atlas.
+1. Flujo de lectura: persistencia, confirmación y exportación.
+1. Estados de asistencia: entrada, salida y revisión.
+1. Modelo lógico de datos: colecciones y relaciones.
 
 Las imágenes representan el diseño propuesto. No son capturas de una aplicación funcionando. Los iconos AWS proceden del paquete oficial utilizado en el repositorio; su [fuente está documentada](https://github.com/Jose-Familia/Registro_IoT_/blob/main/diagramas/iconos/FUENTE.md).
 

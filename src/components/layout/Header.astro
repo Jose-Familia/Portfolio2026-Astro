@@ -13,6 +13,7 @@ const navigation = [
   { name: 'Sobre mí', href: '/sobre-mi' },
   { name: 'Proyectos', href: '/proyectos' },
   { name: 'Blog', href: '/blog' },
+  { name: 'CV', href: '/cv' },
   { name: 'Contacto', href: '/contacto' },
 ];
 
@@ -34,7 +35,7 @@ const currentPath = Astro.url.pathname;
       </a>
       
       <!-- Navegación desktop -->
-      <ul class="hidden md:flex items-center gap-1" role="list">
+      <ul class="hidden lg:flex items-center gap-1" role="list">
         {navigation.map((item) => {
           const isActive = currentPath === item.href || 
             (item.href !== '/' && currentPath.startsWith(item.href));
@@ -73,7 +74,7 @@ const currentPath = Astro.url.pathname;
         <!-- Botón menú móvil -->
         <button
           type="button"
-          class="md:hidden p-2 -mr-2 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-50"
+          class="lg:hidden p-2 -mr-2 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-50"
           aria-label="Abrir menú"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -88,7 +89,7 @@ const currentPath = Astro.url.pathname;
   <!-- Menú móvil -->
   <div
     id="mobile-menu"
-    class="md:hidden fixed inset-0 z-40 hidden"
+    class="lg:hidden fixed inset-0 z-40 hidden"
     aria-modal="true"
     aria-label="Navegación móvil"
     role="dialog"
@@ -200,7 +201,7 @@ const currentPath = Astro.url.pathname;
     }, { signal });
     const onScroll = () => header?.classList.toggle('shadow-soft', scrollY > 80);
     window.addEventListener('scroll', onScroll, { passive: true, signal });
-    window.addEventListener('resize', () => { if (innerWidth >= 768) closeMenu(); }, { signal });
+    window.addEventListener('resize', () => { if (innerWidth >= 1024) closeMenu(); }, { signal });
     onScroll();
     cleanup = () => { controller.abort(); clearTimeout(timer); release(); };
   });

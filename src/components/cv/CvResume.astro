@@ -1,0 +1,49 @@
+---
+// Native Astro integration of the supplied interactive CV. PDFs are the original exports.
+import '@/styles/cv.css';
+---
+<cv-resume class="cv-document" data-cv-theme="tech">
+
+
+<div class="toolbar" aria-label="Personalizar y descargar el currículum">
+ <div class="theme-area"><span class="control-label">Tema</span><div class="theme-controls" role="group" aria-label="Tema del currículum">
+  <button type="button" class="theme-button" data-theme-choice="light" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Claro</button>
+  <button type="button" class="theme-button" data-theme-choice="tech" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-16-2 20"/></svg>Tech</button>
+  <button type="button" class="theme-button" data-theme-choice="dark" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.6 14.1A8.8 8.8 0 0 1 9.9 3.4 8.8 8.8 0 1 0 20.6 14.1Z"/></svg>Oscuro</button>
+ </div></div>
+ <a class="download" data-cv-download href="/cv/CV_Jose_Rene_Familia_Tech.pdf" download="CV_Jose_Rene_Familia_Tech.pdf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Descargar PDF</a>
+</div>
+<article class="sheet" id="curriculum" aria-label="Currículum de José René Familia">
+<header class="cv-header"><div class="identity"><h1>José René Familia</h1><p class="role"><span class="prompt" aria-hidden="true">&gt;</span>Desarrollo de software / Full Stack / Cloud</p><div class="contact"><a href="mailto:familiajoserene@gmail.com">familiajoserene@gmail.com</a><a href="tel:+18496361419">(849) 636-1419</a></div><span class="location">Santo Domingo, República Dominicana</span><nav class="profile-links" aria-label="Perfiles profesionales"><a href="https://www.linkedin.com/in/jrfamilia/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://josefamilia.vercel.app" target="_blank" rel="noopener noreferrer">Portafolio</a><a href="https://github.com/Jose-Familia" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div><img class="portrait" decoding="async" src="/cv/jose-rene-familia.png" width="112" height="112" alt="Retrato de José René Familia"></header>
+<section aria-labelledby="cv-perfil"><h2 id="cv-perfil"><span class="hash" aria-hidden="true">#</span>perfil</h2><p>Estudiante de Ingeniería en Sistemas Computacionales, enfocado en desarrollo de aplicaciones con JavaScript, TypeScript y Python. Trabajo en proyectos de interfaces, automatización y bases de datos; continúo mi formación en AWS y aporto experiencia en operación de aplicaciones en producción.</p></section>
+<section aria-labelledby="cv-habilidades"><h2 id="cv-habilidades"><span class="hash" aria-hidden="true">#</span>habilidades</h2><div class="skills">
+<div class="skill-row"><span class="skill-label">Lenguajes</span><div class="tags"><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">SQL</span></div></div>
+<div class="skill-row"><span class="skill-label">Frontend</span><div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Astro</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Tailwind CSS</span></div></div>
+<div class="skill-row"><span class="skill-label">Backend y datos</span><div class="tags"><span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">SQLite</span></div></div>
+<div class="skill-row"><span class="skill-label">Herramientas</span><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Linux</span></div></div>
+</div><p class="training">Cloud: formación en AWS en curso.</p></section>
+<section aria-labelledby="cv-proyectos"><h2 id="cv-proyectos"><span class="hash" aria-hidden="true">#</span>proyectos</h2>
+<article class="project"><div class="project-top"><h3>Nexo TI — Gestión de tickets</h3><nav class="project-links" aria-label="Enlaces de Nexo TI"><a href="https://github.com/Jose-Familia/Nexo_TI/blob/main/docs/ARQUITECTURA.md" target="_blank" rel="noopener noreferrer">Arquitectura</a><a href="https://github.com/Jose-Familia/Nexo_TI" target="_blank" rel="noopener noreferrer">Código</a></nav></div><p>Desarrollé una aplicación de escritorio para registrar incidentes y requerimientos, dar seguimiento a su resolución y vincularlos con una base de conocimiento. Implementé persistencia en SQLite, bitácora de cambios, adjuntos y automatización de reportes y respaldos desde la terminal.</p><div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">SQLite</span><span class="tag">Automatización</span></div></article>
+<article class="project"><div class="project-top"><h3>DigitalWave Creative Agency</h3><nav class="project-links" aria-label="Enlaces de DigitalWave"><a href="https://digitalwavee.netlify.app/" target="_blank" rel="noopener noreferrer">Demo</a><a href="https://github.com/Jose-Familia/DigitalWave-Creative-Agency" target="_blank" rel="noopener noreferrer">Código</a></nav></div><p>Construí un sitio multipágina de una agencia creativa con diseño responsive, temas persistentes y navegación modular. Incorporé transiciones y animaciones que respetan la preferencia de movimiento reducido; el sitio funciona sin GSAP.</p><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">GSAP</span></div></article>
+</section>
+<section class="experience" aria-labelledby="cv-experiencia"><h2 id="cv-experiencia"><span class="hash" aria-hidden="true">#</span>experiencia</h2><div class="entry-top"><h3>Analista I de Redes</h3><span class="date">Jun. 2026 - Actualidad</span></div><div class="issuer">Banco Popular Dominicano</div><p>Monitoreo de aplicaciones y servicios de TI, análisis inicial de incidentes y seguimiento de su escalamiento, utilizando Dynatrace y Splunk.</p></section>
+<section aria-labelledby="cv-certificaciones"><h2 id="cv-certificaciones"><span class="hash" aria-hidden="true">#</span>certificaciones</h2>
+<div class="credential"><div class="entry-top"><h3>Full Stack Developer Certification Associate</h3><span class="date">Nov. 2026</span></div><div class="issuer">Certiplus. Vigente hasta nov. 2029.</div></div>
+<div class="credential"><div class="entry-top"><h3>SQL Associate</h3><span class="date">Feb. 2026</span></div><div class="issuer">DataCamp. Vigente hasta feb. 2028.</div></div>
+<div class="credential"><div class="entry-top"><h3>Desarrollo Web Full Stack - Nivel Intermedio</h3><span class="date">Ene. 2026</span></div><div class="issuer">INDOTEL</div></div>
+<div class="credential"><div class="entry-top"><h3>Desarrollo Front-End</h3><span class="date">Oct. 2023</span></div><div class="issuer">Alura Latam</div></div>
+<div class="credential"><div class="entry-top"><h3>Diseño Web Responsivo</h3><span class="date">Mar. 2023</span></div><div class="issuer">freeCodeCamp</div></div>
+</section>
+<section aria-labelledby="cv-formacion"><h2 id="cv-formacion"><span class="hash" aria-hidden="true">#</span>formación</h2><div class="entry-top"><h3>Ingeniería en Sistemas Computacionales</h3><span class="date">En curso</span></div><div class="issuer">Universidad APEC (UNAPEC)</div><p class="languages"><strong>Idiomas:</strong> español nativo e inglés intermedio.</p></section>
+</article>
+<p class="caption">El PDF se descarga con el tema seleccionado.</p><p class="sr-only" data-cv-status role="status" aria-live="polite"></p>
+</cv-resume>
+<script>
+  import { initializeCv } from '@/scripts/cv';
+  class CvResume extends HTMLElement {
+    private cleanup?: () => void;
+    connectedCallback() { this.cleanup?.(); this.cleanup = initializeCv(this); }
+    disconnectedCallback() { this.cleanup?.(); }
+  }
+  if (!customElements.get('cv-resume')) customElements.define('cv-resume', CvResume);
+</script>

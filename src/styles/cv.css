@@ -1,0 +1,568 @@
+/* Isolated CV styles. The site and CV themes remain independent. */
+.cv-document[data-cv-theme] {
+  --canvas: #070e1b;
+  --bg: #0f1729;
+  --accent: #20d6a4;
+  --ink: #cad5e5;
+  --bright: #f0f5fa;
+  --muted: #91a3bd;
+  --tag: #1e2a3d;
+  --line: #35445c;
+  --bar: #111d30;
+  --shadow: 0 24px 90px #0005;
+  --focus: #7bf2d2;
+  color-scheme: dark;
+}
+.cv-document[data-cv-theme="light"] {
+  --canvas: #e9eef3;
+  --bg: #fff;
+  --accent: #0f766e;
+  --ink: #263343;
+  --bright: #16222f;
+  --muted: #536177;
+  --tag: #f1f5f9;
+  --line: #cbd5e1;
+  --bar: #fff;
+  --shadow: 0 24px 80px #142c4b12;
+  --focus: #0f766e;
+  color-scheme: light;
+}
+.cv-document[data-cv-theme="dark"] {
+  --canvas: #0c0e12;
+  --bg: #15171c;
+  --accent: #8bb8e8;
+  --ink: #d6dce6;
+  --bright: #f6f8fb;
+  --muted: #a0acc0;
+  --tag: #242932;
+  --line: #424b5a;
+  --bar: #1d2027;
+  --shadow: 0 24px 90px #0005;
+  --focus: #b8d7fa;
+  color-scheme: dark;
+}
+.cv-document[data-cv-theme] * {
+  box-sizing: border-box;
+}
+.cv-document[data-cv-theme] {
+  font-size: 1rem;
+  scroll-behavior: smooth;
+}
+.cv-document[data-cv-theme] {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.65;
+}
+.cv-document[data-cv-theme] button,.cv-document[data-cv-theme] a {
+  -webkit-tap-highlight-color: transparent;
+}
+.cv-document[data-cv-theme] a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.cv-document[data-cv-theme] a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cv-document[data-cv-theme] button {
+  font: inherit;
+  cursor: pointer;
+}
+.cv-document[data-cv-theme] a:focus-visible,.cv-document[data-cv-theme] button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.cv-document[data-cv-theme] svg {
+  display: block;
+  flex: none;
+}
+.cv-document[data-cv-theme] .toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  max-width: 1056px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bar);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 5px 22px #0001;
+}
+.cv-document[data-cv-theme] .theme-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cv-document[data-cv-theme] .control-label {
+  font-size: .875rem;
+  color: var(--muted);
+}
+.cv-document[data-cv-theme] .theme-controls {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.cv-document[data-cv-theme] .theme-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.cv-document[data-cv-theme] .theme-button:hover {
+  color: var(--bright);
+  background: var(--tag);
+}
+.cv-document[data-cv-theme] .theme-button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--line);
+  background: var(--tag);
+  font-weight: 600;
+}
+.cv-document[data-cv-theme] .download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.cv-document[data-cv-theme] .download:hover {
+  text-decoration: none;
+  filter: brightness(1.08);
+}
+.cv-document[data-cv-theme] .sheet {
+  max-width: 944px;
+  margin: 34px auto 20px;
+  padding: 48px 56px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.cv-document[data-cv-theme] .cv-header {
+  display: grid;
+  grid-template-columns: 1fr 112px;
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 26px;
+  border-bottom: 2px solid var(--accent);
+}
+.cv-document[data-cv-theme] .identity {
+  min-width: 0;
+}
+.cv-document[data-cv-theme] h1 {
+  font-family: var(--font-code);
+  font-size: 2.25rem;
+  line-height: 1.25;
+  letter-spacing: -1.25px;
+  color: var(--accent);
+  margin: 0 0 12px;
+  font-weight: 400;
+}
+.cv-document[data-cv-theme] .role {
+  font-family: var(--font-code);
+  font-size: .875rem;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+.cv-document[data-cv-theme] .prompt {
+  color: var(--accent);
+  margin-right: 8px;
+}
+.cv-document[data-cv-theme] .contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.cv-document[data-cv-theme] .contact a {
+  color: var(--muted);
+}
+.cv-document[data-cv-theme] .location {
+  display: block;
+  font-size: .875rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.cv-document[data-cv-theme] .profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 12px;
+  font-family: var(--font-code);
+  font-size: .875rem;
+}
+.cv-document[data-cv-theme] .portrait {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  padding: 3px;
+  background: var(--bg);
+}
+.cv-document[data-cv-theme] section {
+  margin-top: 28px;
+}
+.cv-document[data-cv-theme] h2 {
+  font-family: var(--font-code);
+  font-size: 1.0625rem;
+  color: var(--bright);
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 0 0 15px;
+}
+.cv-document[data-cv-theme] .hash {
+  color: var(--accent);
+  margin-right: 9px;
+}
+.cv-document[data-cv-theme] p {
+  margin: 0;
+}
+.cv-document[data-cv-theme] .skills {
+  display: grid;
+  gap: 11px;
+}
+.cv-document[data-cv-theme] .skill-row {
+  display: grid;
+  grid-template-columns: 146px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.cv-document[data-cv-theme] .skill-label {
+  font-family: var(--font-code);
+  font-size: .875rem;
+  color: var(--accent);
+  padding-top: 3px;
+}
+.cv-document[data-cv-theme] .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cv-document[data-cv-theme] .tag {
+  display: inline-block;
+  font-family: var(--font-code);
+  font-size: .875rem;
+  line-height: 1.45;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--tag);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.cv-document[data-cv-theme] .training {
+  font-size: .875rem;
+  color: var(--muted);
+  margin-top: 11px;
+}
+.cv-document[data-cv-theme] .project {
+  padding-left: 15px;
+  border-left: 2px solid var(--line);
+}
+.cv-document[data-cv-theme] .project+.project {
+  margin-top: 22px;
+}
+.cv-document[data-cv-theme] .project-top,.cv-document[data-cv-theme] .entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.cv-document[data-cv-theme] .project-title,.cv-document[data-cv-theme] h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bright);
+  line-height: 1.5;
+  margin: 0;
+}
+.cv-document[data-cv-theme] .project-links {
+  display: flex;
+  gap: 15px;
+  font-family: var(--font-code);
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+.cv-document[data-cv-theme] .project p {
+  margin-top: 7px;
+}
+.cv-document[data-cv-theme] .project .tags {
+  margin-top: 12px;
+}
+.cv-document[data-cv-theme] .date {
+  font-family: var(--font-code);
+  font-size: .8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.cv-document[data-cv-theme] .issuer {
+  font-size: .875rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.cv-document[data-cv-theme] .experience p {
+  margin-top: 8px;
+}
+.cv-document[data-cv-theme] .credential+.credential {
+  margin-top: 14px;
+}
+.cv-document[data-cv-theme] .languages {
+  font-size: .875rem;
+  margin-top: 10px;
+}
+.cv-document[data-cv-theme] .languages strong {
+  font-weight: 600;
+  color: var(--bright);
+}
+.cv-document[data-cv-theme] .caption {
+  max-width: 944px;
+  margin: 0 auto 36px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .875rem;
+  padding: 0 20px;
+}
+.cv-document[data-cv-theme] .skip-link {
+  position: fixed;
+  left: 10px;
+  top: -60px;
+  z-index: 9;
+  padding: 10px 15px;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 6px;
+}
+.cv-document[data-cv-theme] .skip-link:focus {
+  top: 10px;
+}
+.cv-document[data-cv-theme] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+@media(max-width:1000px) {
+  .cv-document[data-cv-theme] .sheet {
+    margin: 24px 20px 20px;
+    padding: 40px;
+  }
+  .cv-document[data-cv-theme] .toolbar {
+    margin: 0 20px;
+  }
+}
+@media(max-width:650px) {
+  .cv-document[data-cv-theme] .sheet {
+    padding: 28px 24px;
+    margin: 20px 12px 16px;
+  }
+  .cv-document[data-cv-theme] .toolbar {
+    margin: 0 12px;
+    padding: 12px;
+  }
+  .cv-document[data-cv-theme] .control-label {
+    display: none;
+  }
+  .cv-document[data-cv-theme] .theme-area {
+    gap: 0;
+  }
+  .cv-document[data-cv-theme] .theme-button {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .cv-document[data-cv-theme] .download {
+    padding: 11px 12px;
+  }
+  .cv-document[data-cv-theme] .cv-header {
+    grid-template-columns: 1fr 80px;
+    gap: 14px;
+  }
+  .cv-document[data-cv-theme] h1 {
+    font-size: 1.65rem;
+    letter-spacing: -.8px;
+  }
+  .cv-document[data-cv-theme] .portrait {
+    width: 80px;
+    height: 80px;
+  }
+  .cv-document[data-cv-theme] .role {
+    font-size: .8125rem;
+  }
+  .cv-document[data-cv-theme] .contact {
+    gap: 4px 12px;
+  }
+  .cv-document[data-cv-theme] .skill-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .cv-document[data-cv-theme] .skill-label {
+    padding: 0;
+  }
+  .cv-document[data-cv-theme] .project-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cv-document[data-cv-theme] .entry-top {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+  .cv-document[data-cv-theme] .date {
+    white-space: normal;
+  }
+  .cv-document[data-cv-theme] .tag {
+    padding: 3px 7px;
+  }
+  .cv-document[data-cv-theme] .project-links {
+    font-size: .875rem;
+  }
+}
+@media(max-width:430px) {
+  .cv-document[data-cv-theme] .toolbar {
+    justify-content: center;
+    gap: 9px;
+  }
+  .cv-document[data-cv-theme] .theme-area {
+    width: 100%;
+    justify-content: center;
+  }
+  .cv-document[data-cv-theme] .theme-controls {
+    width: 100%;
+  }
+  .cv-document[data-cv-theme] .theme-button {
+    flex: 1;
+  }
+  .cv-document[data-cv-theme] .download {
+    width: 100%;
+  }
+  .cv-document[data-cv-theme] .cv-header {
+    grid-template-columns: 1fr 68px;
+    gap: 10px;
+  }
+  .cv-document[data-cv-theme] h1 {
+    font-size: 1.5rem;
+  }
+  .cv-document[data-cv-theme] .portrait {
+    width: 68px;
+    height: 68px;
+  }
+  .cv-document[data-cv-theme] .profile-links {
+    gap: 15px;
+  }
+  .cv-document[data-cv-theme] .sheet {
+    padding: 26px 20px;
+  }
+  .cv-document[data-cv-theme] .role {
+    font-family: var(--font-ui);
+    font-size: .875rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cv-document[data-cv-theme] {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  .cv-document[data-cv-theme] .toolbar,.cv-document[data-cv-theme] .caption,.cv-document[data-cv-theme] .skip-link {
+    display: none;
+  }
+  .cv-document[data-cv-theme] .sheet {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: none;
+  }
+  .cv-document[data-cv-theme] {
+    background: var(--bg);
+  }
+  .cv-document[data-cv-theme] * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cv-document[data-cv-theme] a {
+    text-decoration: none;
+  }
+  .cv-document[data-cv-theme] .project,.cv-document[data-cv-theme] .credential {
+    break-inside: avoid;
+  }
+  @page {
+    size: letter;
+    margin: 12mm;
+  }
+}
+.cv-document[data-cv-theme] {
+  display: block;
+  padding-block: 1.5rem .5rem;
+  border-top: 1px solid var(--line);
+}
+.cv-document[data-cv-theme] .toolbar {
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-radius: 12px;
+}
+.cv-document[data-cv-theme] h1, .cv-document[data-cv-theme] h2, .cv-document[data-cv-theme] h3 {
+  font-family: var(--font-ui);
+}
+.cv-document[data-cv-theme] h1 {
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.cv-document[data-cv-theme] h2 {
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.cv-document[data-cv-theme] .role, .cv-document[data-cv-theme] .profile-links, .cv-document[data-cv-theme] .skill-label, .cv-document[data-cv-theme] .tag, .cv-document[data-cv-theme] .project-links, .cv-document[data-cv-theme] .date {
+  font-family: var(--font-ui);
+}
+.cv-document[data-cv-theme] .project-links, .cv-document[data-cv-theme] .date {
+  font-size: .875rem;
+}
+.cv-document[data-cv-theme] .contact a {
+  overflow-wrap: anywhere;
+}
+.cv-document[data-cv-theme] .sheet {
+  scroll-margin-top: 7rem;
+}
+@media print {
+  body:has(cv-resume) > header, body:has(cv-resume) > footer, body:has(cv-resume) > .skip-link, body:has(cv-resume) > header + div, .cv-intro {
+    display: none !important;
+  }
+  .cv-document[data-cv-theme] {
+    padding: 0;
+    border: 0;
+  }
+}

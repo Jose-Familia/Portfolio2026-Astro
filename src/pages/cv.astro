@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CvResume from '@/components/cv/CvResume.astro';
+---
+<BaseLayout title="CV" description="Currículum de José René Familia: desarrollo de software, formación en Ingeniería en Sistemas y cloud. Consulta el CV y descarga su versión PDF.">
+  <div class="container-main cv-intro py-10 md:py-12">
+    <div class="flex flex-wrap items-end justify-between gap-5">
+      <div class="max-w-2xl">
+        <p class="eyebrow mb-3">Currículum</p>
+        <p class="text-lg text-muted-ink">Mi formación, proyectos y experiencia en un solo lugar. Elige el estilo de lectura y descarga el PDF correspondiente.</p>
+      </div>
+      <a class="editorial-link" href="/proyectos">Explorar los proyectos</a>
+    </div>
+  </div>
+  <CvResume />
+</BaseLayout>

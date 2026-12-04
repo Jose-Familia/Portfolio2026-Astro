@@ -12,8 +12,13 @@ const tags = [...new Set(projects.flatMap(project => project.data.tags))].sort()
       <header class="max-w-3xl mb-10">
         <p class="text-sm uppercase tracking-widest text-neutral-500 mb-4">Del problema a la implementación</p>
         <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 animate-fade-in-up">Proyectos</h1>
-        <p class="text-lg text-muted-ink">Aplicaciones web y de escritorio con su contexto, decisiones técnicas y código. Explora cómo está construida cada solución.</p>
+        <p class="text-lg text-muted-ink">Interfaces, aplicaciones de escritorio e infraestructura como código. Cada proyecto reúne su contexto, las decisiones técnicas y los enlaces para explorar su implementación.</p>
       </header>
+      <dl class="project-overview mb-10" aria-label="Áreas de los proyectos">
+        <div><dt>Aplicaciones</dt><dd>Web y escritorio</dd></div>
+        <div><dt>Infraestructura</dt><dd>Docker, Kubernetes y Terraform</dd></div>
+        <div><dt>Proceso</dt><dd>Código y documentación</dd></div>
+      </dl>
       <div class="mb-10 space-y-5">
         <div class="max-w-xl">
           <label for="project-search" class="block text-sm font-medium mb-2">Buscar por proyecto, tecnología o funcionalidad</label>
@@ -34,8 +39,8 @@ const tags = [...new Set(projects.flatMap(project => project.data.tags))].sort()
         <button type="button" data-reset-projects class="btn-primary">Restablecer búsqueda</button>
       </div>
       <div class="mt-16 pt-10 border-t border-line flex flex-wrap items-center justify-between gap-6">
-        <p class="text-muted-ink">¿Te interesa construir algo juntos?</p>
-        <Button href="/contacto">Hablemos de tu proyecto</Button>
+        <div><h2 class="text-xl font-semibold mb-2">Conoce el perfil detrás de los proyectos</h2><p class="text-muted-ink">Formación, habilidades y experiencia, con el CV listo para descargar.</p></div>
+        <div class="flex flex-wrap gap-3"><Button href="/cv" variant="secondary">Ver mi CV</Button><Button href="/contacto">Hablemos</Button></div>
       </div>
     </div>
   </section>
@@ -48,6 +53,16 @@ const tags = [...new Set(projects.flatMap(project => project.data.tags))].sort()
   });
 </script>
 <style>
+  .project-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid rgb(var(--color-border)); border-radius: var(--radius-card); overflow: hidden; background: rgb(var(--color-surface)); }
+  .project-overview > div { padding: 1.5rem; }
+  .project-overview > div + div { border-left: 1px solid rgb(var(--color-border)); }
+  .project-overview dt { color: rgb(var(--color-muted)); font-size: .875rem; margin-bottom: .5rem; }
+  .project-overview dd { font-weight: 550; line-height: 1.5; }
+  @media (max-width: 639px) {
+    .project-overview { grid-template-columns: 1fr; }
+    .project-overview > div { padding: 1rem 1.25rem; }
+    .project-overview > div + div { border-left: 0; border-top: 1px solid rgb(var(--color-border)); }
+  }
   .project-filter { @apply px-4 py-2 rounded-full border border-line text-sm font-medium transition-colors; }
   .project-filter[aria-pressed="true"] { @apply bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-black dark:border-white; }
   .project-filter:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

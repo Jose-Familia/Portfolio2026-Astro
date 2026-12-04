@@ -185,3 +185,14 @@ La paleta semántica vive en `src/styles/global.css` y se utiliza mediante color
 La interfaz utiliza una sola familia sans serif, Inter Variable, para navegación, títulos, cuerpo y controles. JetBrains Mono Variable se reserva para código. Ambas se sirven localmente mediante Fontsource. La escala de títulos, los contenedores, los radios y la separación entre elementos se definen en `src/styles/editorial.css`. La portada usa dos columnas de igual ancho, tarjetas con contenido y acciones alineados y accesos con márgenes simétricos. Se conservan el acento azul, los dos temas y las funciones existentes.
 
 La portada presenta las áreas de aprendizaje, accesos con cantidades derivadas de las colecciones, proyectos seleccionados y artículos recientes con sus banners. Educación y experiencia mantienen su componente de línea de tiempo compartido; las tres credenciales seleccionadas y las insignias de habilidades siguen disponibles en ambos idiomas.
+
+## CV interactivo
+
+La ruta `/cv` integra el currículum como contenido nativo de Astro, accesible desde el menú, el inicio y el perfil. Conserva los estilos Claro, Tech y Oscuro con descargas PDF independientes.
+
+- Texto y estructura: `src/components/cv/CvResume.astro`.
+- Estilos aislados y adaptación a impresión: `src/styles/cv.css`.
+- Selector con persistencia opcional y teclado: `src/scripts/cv.ts`.
+- Retrato y tres PDF originales: `public/cv/`.
+
+Al actualizar el currículum, revisa el contenido de la página y sustituye los tres PDF para mantenerlos coherentes. El tema del CV utiliza una preferencia propia y no cambia el tema del sitio.

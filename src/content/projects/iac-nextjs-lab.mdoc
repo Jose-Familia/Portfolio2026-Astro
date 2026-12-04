@@ -1,0 +1,62 @@
+---
+title: Laboratorio IaC con Next.js
+description: Laboratorio universitario de infraestructura como código con Next.js, Docker, Minikube y Terraform. Aplicación, recursos Kubernetes, automatización y prácticas documentadas.
+featured: true
+status: in-progress
+publishDate: 2026-12-03
+thumbnail: /images/projects/iac-nextjs-lab/dashboard.jpg
+images:
+  - /images/projects/iac-nextjs-lab/overview.jpg
+  - /images/projects/iac-nextjs-lab/terraform-explorer.jpg
+  - /images/projects/iac-nextjs-lab/api-info.jpg
+technologies:
+  - Next.js
+  - TypeScript
+  - Docker
+  - Kubernetes
+  - Minikube
+  - Terraform
+tags:
+  - Web
+  - DevOps
+  - IaC
+links:
+  github: https://github.com/Jose-Familia/Portfolio2026-Astro/tree/main/labs/iac-nextjs-lab
+  case_study: https://github.com/Jose-Familia/Portfolio2026-Astro/blob/main/labs/iac-nextjs-lab/docs/02-arquitectura.md
+seo:
+  metaTitle: Laboratorio IaC con Next.js, Docker, Minikube y Terraform
+  metaDescription: Proyecto universitario de infraestructura como código con aplicación Next.js, contenedores Docker y recursos Kubernetes definidos con Terraform sobre Minikube.
+---
+## Del código al entorno de ejecución
+
+Este laboratorio reconstruye un proyecto universitario para estudiar cómo preparar y repetir un entorno web. Separa la aplicación, la imagen del contenedor, el clúster local y los recursos declarados. El código y la documentación se mantienen en una carpeta independiente del repositorio del portafolio.
+
+## Qué construí
+
+- Aplicación Next.js con TypeScript, interfaz en español y un explorador interactivo de las herramientas.
+- Endpoints de salud e información del entorno: `/api/health` y `/api/info`.
+- Imagen Docker por etapas, con salida standalone y ejecución sin root.
+- Clúster local de un nodo mediante Minikube y su driver Docker.
+- Namespace, ConfigMap, Deployment y Service definidos en Terraform.
+- Dos réplicas por defecto, probes de salud, límites de recursos y actualización progresiva.
+- Comandos comunes para PowerShell, Linux y macOS, con revisión del plan antes de aplicarlo.
+
+## Decisiones de arquitectura
+
+Minikube crea el clúster y Terraform administra sus recursos internos. La construcción y carga de la imagen son pasos explícitos: cada build recibe una etiqueta única y se carga antes de desplegarse.
+
+La configuración de la aplicación se inyecta mediante un ConfigMap. Un checksum en el Deployment provoca la renovación de los Pods cuando cambia esa configuración. El nombre del Pod, namespace y nodo se obtienen mediante Downward API.
+
+El acceso local utiliza un Service ClusterIP y port-forward. Varias réplicas en un único nodo permiten estudiar la recuperación de Pods, pero no ofrecen alta disponibilidad entre nodos.
+
+## Capturas del funcionamiento
+
+La galería muestra la aplicación real ejecutada desde su build de producción: una consulta al servidor, la respuesta de su API y la selección de Terraform en el explorador. El entorno de esas capturas es `local`, como indica la propia interfaz.
+
+La comprobación del clúster se realiza por separado con los comandos del laboratorio y el workflow de integración. Sus resultados deben consultarse en GitHub Actions; las imágenes de la aplicación no se presentan como pruebas de Pods ejecutándose.
+
+## Prácticas y documentación
+
+Incluye una guía PDF y documentación editable con ocho prácticas: primer despliegue, convergencia, escalado, recuperación de Pods, cambio de configuración, drift, versiones y destrucción ordenada. También contiene diagnóstico de errores y un guion de exposición académica.
+
+Para ejecutarlo, clona el repositorio, entra en `labs/iac-nextjs-lab` y sigue su README. La aplicación también se puede probar con `npm ci` y `npm run dev`, antes de preparar Docker y Minikube.

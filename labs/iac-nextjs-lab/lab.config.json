@@ -1,0 +1,12 @@
+{
+  "profile": "iac-next",
+  "namespace": "iac-lab",
+  "imageRepository": "iac-next-web",
+  "cpus": 2,
+  "memoryMB": 4096,
+  "kubernetesVersion": "stable",
+  "replicas": 2,
+  "title": "Laboratorio IaC",
+  "message": "Desplegado con Terraform sobre Minikube",
+  "localPort": 3000
+}

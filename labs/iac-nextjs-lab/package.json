@@ -1,0 +1,28 @@
+{
+  "name": "iac-nextjs-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratorio universitario de IaC: Next.js, Docker, Minikube y Terraform",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "lab:doctor": "node scripts/lab.mjs doctor",
+    "lab:up": "node scripts/lab.mjs up",
+    "lab:build": "node scripts/lab.mjs build",
+    "lab:plan": "node scripts/lab.mjs plan",
+    "lab:apply": "node scripts/lab.mjs apply",
+    "lab:status": "node scripts/lab.mjs status",
+    "lab:open": "node scripts/lab.mjs open",
+    "lab:logs": "node scripts/lab.mjs logs",
+    "lab:destroy": "node scripts/lab.mjs destroy",
+    "lab:stop": "node scripts/lab.mjs stop",
+    "lab:delete": "node scripts/lab.mjs delete"
+  },
+  "dependencies": { "next": "16.5.0", "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": { "@types/node": "^24.0.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "typescript": "~5.9.3" }
+}

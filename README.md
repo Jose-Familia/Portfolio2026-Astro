@@ -140,6 +140,14 @@ Hecho con ❤️ usando [Astro](https://astro.build)
 
 # Portfolio2026-Astro
 
+## Laboratorio de Infraestructura como Código
+
+El proyecto académico [IaC Next.js Lab](labs/iac-nextjs-lab/README.md) se mantiene en `labs/iac-nextjs-lab`, como paquete independiente con su propio lockfile. Incluye Next.js, Docker, Minikube, recursos Terraform y documentación en Markdown y PDF. Para ejecutarlo, entra en esa carpeta antes de utilizar sus comandos npm.
+
+Su ficha `src/content/projects/iac-nextjs-lab.mdoc` utiliza la colección, las tarjetas y la galería existentes. Las capturas de `public/images/projects/iac-nextjs-lab/` proceden de la aplicación real en modo standalone local; no representan un clúster simulado. El archivo `CAPTURAS.md` de esa carpeta documenta su procedencia.
+
+El workflow `iac-lab.yml` prueba el paquete y el despliegue sobre un Minikube desechable en GitHub Actions. La publicación del portafolio conserva su integración GitHub–Vercel al actualizar `main`; este cambio no convierte Vercel en el entorno de ejecución de Minikube. El workflow existente llamado `Deploy to Vercel` ejecuta pruebas y build, mientras la integración de Vercel se encarga de publicar el commit. No se supone que ese workflow bloquee por sí mismo la publicación de Vercel.
+
 ## Actualización del portafolio
 
 La colección `src/content/projects/` presenta **Nexo TI**, **DigitalWave** y este portafolio. El proyecto anterior de tickets y sus capturas se retiraron del sitio; su repositorio de GitHub permanece intacto. Las capturas de Nexo TI proceden de `Jose-Familia/Nexo_TI/docs/` y muestran datos de demostración.

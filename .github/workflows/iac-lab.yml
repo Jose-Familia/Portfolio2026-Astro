@@ -1,0 +1,119 @@
+name: IaC Lab integration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/iac-nextjs-lab/**"
+      - ".github/workflows/iac-lab.yml"
+  pull_request:
+    paths:
+      - "labs/iac-nextjs-lab/**"
+      - ".github/workflows/iac-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iac-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration:
+    name: Build, deploy and verify local Kubernetes
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: labs/iac-nextjs-lab
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      TF_IN_AUTOMATION: "true"
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: labs/iac-nextjs-lab/package-lock.json
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.14.0"
+          terraform_wrapper: false
+      - uses: azure/setup-kubectl@v4
+        with:
+          version: latest
+
+      - name: Install, test and build the application
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npm run typecheck
+
+      - name: Validate Terraform with the real provider
+        run: |
+          terraform -chdir=terraform init -backend=false -input=false
+          terraform -chdir=terraform fmt -check -recursive
+          terraform -chdir=terraform validate
+
+      - name: Install Minikube from the official distribution
+        run: |
+          curl --fail --location --retry 3 --max-time 180 https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 -o "$RUNNER_TEMP/minikube"
+          sudo install "$RUNNER_TEMP/minikube" /usr/local/bin/minikube
+          minikube version
+          docker version
+
+      - name: Create the cluster, load the image and apply the plan
+        run: |
+          npm run lab:up
+          npm run lab:build
+          npm run lab:plan
+          npm run lab:apply
+          npm run lab:status
+
+      - name: Verify convergence and HTTP endpoints
+        run: |
+          terraform -chdir=terraform plan -input=false -detailed-exitcode
+          kubectl --context=iac-next -n iac-lab port-forward service/iac-next-web 3000:80 --address=127.0.0.1 > "$RUNNER_TEMP/iac-port-forward.log" 2>&1 &
+          iac_forward_pid=$!
+          trap 'kill "$iac_forward_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:3000/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          EXPECT_ENV=minikube npm run test:smoke
+
+      - name: Collect cluster diagnostics
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p test-results
+          kubectl --context=iac-next -n iac-lab get deploy,pods,svc -o wide > test-results/resources.txt 2>&1
+          kubectl --context=iac-next -n iac-lab get events --sort-by=.metadata.creationTimestamp > test-results/events.txt 2>&1
+          kubectl --context=iac-next -n iac-lab logs -l app.kubernetes.io/name=iac-next-web --all-containers=true --prefix=true --tail=150 > test-results/application.log 2>&1
+
+      - name: Upload diagnostics without state or credentials
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iac-lab-diagnostics
+          path: labs/iac-nextjs-lab/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Destroy resources in the disposable runner
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ -f terraform/runtime.auto.tfvars.json ]; then
+            terraform -chdir=terraform destroy -auto-approve -input=false
+          fi
+
+      - name: Delete the disposable cluster
+        if: always()
+        continue-on-error: true
+        run: |
+          if command -v minikube > /dev/null; then minikube -p iac-next delete; fi

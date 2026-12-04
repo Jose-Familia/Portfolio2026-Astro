@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.env*
+terraform
+docs
+tests
+test-results
+*.zip
+*.pdf
+*.log
+*.tsbuildinfo

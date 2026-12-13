@@ -287,6 +287,10 @@ export default config({
           }),
           { label: "Galería de Imágenes" },
         ),
+        imageCaptions: fields.array(fields.text({ label: "Título" }), {
+          label: "Títulos opcionales en el orden de la galería",
+          itemLabel: (props) => props.value || "Título",
+        }),
         technologies: fields.array(fields.text({ label: "Tecnología" }), {
           label: "Tecnologías Utilizadas",
           itemLabel: (props) => props.value || "Tecnología",

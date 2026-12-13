@@ -18,6 +18,7 @@ const projects = defineCollection({
     publishDate: z.coerce.date(),
     thumbnail: z.string().optional(),
     images: z.array(z.string()).default([]),
+    imageCaptions: z.array(z.string()).optional(),
     technologies: z.array(z.string()),
     tags: z.array(z.string()).default([]),
     links: z

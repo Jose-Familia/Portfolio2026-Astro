@@ -107,7 +107,7 @@ const regularPosts = posts.filter((p) => !p.featured);
               <h2 class="text-sm font-semibold text-neutral-500 uppercase tracking-wide mb-6">
                 Todos los artículos
               </h2>
-              <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="posts-grid">
+              <div class="grid md:grid-cols-2 gap-6" id="posts-grid">
                 {regularPosts.map((post, index) => (
                   <BlogPostCard
                     {...post}

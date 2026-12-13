@@ -1,13 +1,12 @@
 ---
 title: Registro estudiantil IoT en AWS
 description: >-
-  Diseño académico de una solución para registrar entrada y salida mediante
-  carnet, consultar la asistencia en un portal y conservar los datos en MongoDB
-  con reportes Excel asíncronos. Incluye arquitectura y documentación, sin
-  implementación.
+  Diseñé una arquitectura en AWS para registrar entradas y salidas con el
+  carnet estudiantil, consultar la asistencia en MongoDB y generar reportes
+  Excel. Proyecto académico de UNAPEC en fase de diseño.
 featured: true
 status: design-only
-publishDate: 2026-03-12
+publishDate: 2026-12-04
 thumbnail: /images/projects/registro-iot/thumbnail.svg
 images:
   - /images/projects/registro-iot/images/0.svg
@@ -16,6 +15,13 @@ images:
   - /images/projects/registro-iot/images/3.svg
   - /images/projects/registro-iot/images/4.svg
   - /images/projects/registro-iot/images/5.svg
+imageCaptions:
+  - Contexto del sistema y uso del carnet
+  - Arquitectura AWS y exportación a Excel
+  - Portal académico y conexión privada con Atlas
+  - Registro y confirmación de una lectura
+  - Estados de asistencia y revisión manual
+  - Modelo de datos en MongoDB
 technologies:
   - AWS IoT Core
   - AWS Lambda
@@ -23,6 +29,9 @@ technologies:
   - Amazon SQS
   - Amazon S3
   - Amazon Cognito
+  - Amazon API Gateway
+  - Amazon CloudFront
+  - Amazon EventBridge
 tags:
   - Cloud
   - IoT
@@ -38,52 +47,30 @@ seo:
     Excel. Seis diagramas y documentación del diseño, sin desarrollo ni
     despliegue.
 ---
-## La idea del proyecto
+## Del carnet a la asistencia
 
-Diseñé una propuesta de arquitectura cloud para registrar la entrada y salida de estudiantes al presentar su carnet al inicio y al final de la clase. El planteamiento reúne terminales IoT, almacenamiento en MongoDB, una interfaz de consulta para docentes y coordinación, y una salida de los registros a Excel.
+En UNAPEC estudié cómo registrar la entrada y la salida de cada estudiante sin obligar al docente a consolidar hojas de cálculo. Mi trabajo consistió en diseñar y documentar la arquitectura. La propuesta sigue pendiente de implementación y pruebas.
 
-El trabajo corresponde a mi formación en Ingeniería en Sistemas Computacionales en UNAPEC. Mi rol se centró en el diseño de arquitectura, los flujos de información y la documentación. No incluyó programación, instalación de lectores ni despliegue de servicios.
+La idea original combinaba AWS, carnets, MongoDB, un portal de consulta y reportes Excel. En esta reconstrucción propuse los servicios concretos de AWS y MongoDB Atlas. El uso de lectores RFID o NFC es un supuesto.
 
-## Alcance y reconstrucción
+## ¿Qué pasa si se pierde la conexión?
 
-Esta versión reconstruye el proyecto desde su idea original: AWS, carnets, entrada y salida, MongoDB, consulta web y registros Excel. La fecha del proyecto universitario original no está documentada; esta ficha presenta la reconstrucción publicada en diciembre de 2026.
+Imaginemos que un estudiante marca su entrada y el lector pierde la conexión antes de recibir la confirmación. Si cada lectura alternara entre entrada y salida, un reintento podría cerrar la asistencia por error.
 
-RFID/NFC, MongoDB Atlas y los servicios concretos de AWS son supuestos y decisiones de esta reconstrucción. La documentación los distingue de los elementos recordados del diseño original. Los objetivos de disponibilidad, latencia y exportación son metas propuestas, pendientes de validación.
+1. El terminal guarda la acción y un identificador único antes del envío. Al reconectarse, reenvía el mismo evento.
+2. AWS IoT Core autentica el terminal y dirige la lectura a Amazon SQS.
+3. Lambda valida el carnet, la matrícula, el aula y la sesión. El identificador permite reconocer reintentos y evitar registros duplicados en MongoDB.
+4. El terminal recibe la confirmación de la aplicación después de guardar el resultado. El acuse de MQTT solo confirma la entrega del mensaje.
 
-## Del carnet al registro de asistencia
+## ¿Por qué separar MongoDB de Excel?
 
-- El terminal conserva la lectura y un identificador estable antes de transmitirla, para poder reenviarla si pierde conectividad.
-- AWS IoT Core autentica el dispositivo y una regla entrega los eventos a Amazon SQS.
-- Una función Lambda valida el carnet, la matrícula, el aula y la sesión; registra el resultado en MongoDB junto con el trabajo pendiente de exportación.
-- El terminal recibe una confirmación de aplicación después de guardar un resultado durable. Un acuse del transporte MQTT por sí solo no acredita la asistencia.
-- El portal permite consultar por fecha, sección, estudiante y estado, con permisos por rol y sección.
+MongoDB conserva la asistencia y la tarea pendiente de exportación en una misma transacción. Un proceso independiente genera el archivo Excel en S3. Si falla, puede reintentarse sin pedir al estudiante que vuelva a pasar el carnet.
 
-El diseño contempla mensajes repetidos o fuera de orden. Cada evento conserva su identificador y la acción explícita de entrada o salida para evitar que un reintento produzca otra marca de asistencia.
+El portal propuesto se distribuye con CloudFront y S3. Cognito autentica a los usuarios y la API verifica qué secciones pueden consultar. Una entrada sin salida queda sujeta a revisión, porque el registro del carnet por sí solo no demuestra la permanencia en clase.
 
-## MongoDB y Excel en paralelo
+## Cómo leer los diagramas
 
-La propuesta utiliza MongoDB como registro principal y una outbox para conservar la intención de exportar. Un proceso separado prepara los archivos Excel en S3 sin bloquear la recepción de nuevas lecturas.
-
-El paralelismo es asíncrono: el libro refleja un corte identificable de los datos y puede actualizarse después de una corrección. Esta decisión permite reintentar una exportación fallida y evita depender de dos escrituras simultáneas sin recuperación.
-
-## Acceso, seguridad y operación
-
-El portal propuesto se sirve mediante CloudFront y S3. Cognito, API Gateway y la lógica de consulta delimitan el acceso. Los diagramas separan la VPC de aplicación de MongoDB Atlas y describen la conectividad privada, los secretos y los permisos de cada componente.
-
-También se documentan el funcionamiento offline del terminal, el cierre de sesiones, las asistencias incompletas, la revisión manual y la auditoría. Presentar un carnet demuestra una interacción con el lector; no prueba por sí solo la identidad física ni la permanencia durante toda la clase.
-
-## Seis vistas del diseño
-
-La galería conserva los diagramas del repositorio en SVG, ampliables para consultar sus detalles:
-
-1. Contexto: estudiantes, terminales y salidas del sistema.
-1. Arquitectura AWS: ingesta, validación, MongoDB y Excel.
-1. Portal y red: acceso web, VPC y conexión con Atlas.
-1. Flujo de lectura: persistencia, confirmación y exportación.
-1. Estados de asistencia: entrada, salida y revisión.
-1. Modelo lógico de datos: colecciones y relaciones.
-
-Las imágenes representan el diseño propuesto. No son capturas de una aplicación funcionando. Los iconos AWS proceden del paquete oficial utilizado en el repositorio; su [fuente está documentada](https://github.com/Jose-Familia/Registro_IoT_/blob/main/diagramas/iconos/FUENTE.md).
+La galería reúne seis vistas del diseño. Para seguir un evento, abre el cuarto diagrama y compáralo con el quinto para ver cómo cambia el estado de asistencia. Los [iconos de AWS](https://github.com/Jose-Familia/Registro_IoT_/blob/main/diagramas/iconos/FUENTE.md) conservan sus colores originales.
 
 ## Documentación y entregables
 
@@ -91,5 +78,3 @@ Las imágenes representan el diseño propuesto. No son capturas de una aplicaci�
 - [Los seis diagramas en PDF](https://github.com/Jose-Familia/Registro_IoT_/blob/main/Registro_Estudiantil_IoT_AWS_Diagramas.pdf).
 - [Archivo editable de diagrams.net](https://github.com/Jose-Familia/Registro_IoT_/blob/main/diagramas/Registro_Estudiantil_AWS.drawio).
 - [Requisitos, decisiones y plan de validación](https://github.com/Jose-Familia/Registro_IoT_/blob/main/Arquitectura_Registro_Estudiantil.md).
-
-El resultado es un diseño documentado y revisable. La implementación y las pruebas físicas o cloud quedan como etapas futuras; no se presentan métricas de producción ni validaciones ejecutadas.

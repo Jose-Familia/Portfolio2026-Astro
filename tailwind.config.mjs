@@ -17,17 +17,17 @@ export default {
         'accent-soft': 'rgb(var(--color-accent-soft) / <alpha-value>)',
         // Colores principales
         primary: {
-          50: "#f0f9ff",
-          100: "#e0f2fe",
-          200: "#bae6fd",
-          300: "#7dd3fc",
-          400: "#38bdf8",
-          500: "#0ea5e9",
-          600: "#0284c7",
-          700: "#0369a1",
-          800: "#075985",
-          900: "#0c4a6e",
-          950: "#082f49",
+          50: "#fff6ed",
+          100: "#f8e5d6",
+          200: "#f3c7af",
+          300: "#eca082",
+          400: "#de7955",
+          500: "#c65232",
+          600: "#a33820",
+          700: "#922f1a",
+          800: "#762b1b",
+          900: "#59271b",
+          950: "#341811",
         },
         // Escala de grises personalizada
         neutral: {
@@ -48,7 +48,7 @@ export default {
       },
       // Tipografía
       fontFamily: {
-        sans: ["Inter Variable", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-ui)"],
         mono: ["JetBrains Mono Variable", "Fira Code", "monospace"],
       },
       // Espaciado consistente

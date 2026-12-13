@@ -1,49 +1,61 @@
 ---
-import Button from '@/components/ui/Button.astro';
-import TechTag from '@/components/ui/TechTag.astro';
-interface Props {
-  title: string;
-  subtitle?: string;
-  primaryCTA?: { text: string; link: string };
-  secondaryCTA?: { text: string; link: string };
-}
-const { title, subtitle, primaryCTA, secondaryCTA } = Astro.props;
-const areas = [
-  { title: 'Interfaces', detail: 'Experiencias claras y accesibles', icon: 'react', technology: 'React' },
-  { title: 'Backend', detail: 'Lógica, contratos y aplicaciones', icon: 'nestjs', technology: 'NestJS' },
-  { title: 'Datos', detail: 'Modelado y persistencia', icon: 'postgresql', technology: 'PostgreSQL' },
-  { title: 'Cloud', detail: 'Despliegue y arquitectura · en formación', icon: 'aws', technology: 'AWS' },
+const layers = [
+  ['Interfaces', 'React'],
+  ['Backend', 'NestJS'],
+  ['Datos', 'PostgreSQL'],
+  ['Cloud', 'AWS · en formación'],
 ];
 ---
-<section class="home-hero" aria-labelledby="hero-title">
-  <div class="container-main hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow animate-fade-in-up">José Familia · Ingeniería en Sistemas</p>
-      <h1 id="hero-title" class="hero-title animate-fade-in-up" style="--stagger:1">
-        {title}<span class="hero-title-accent">aplicaciones.</span>
-      </h1>
-      {subtitle && <p class="hero-description animate-fade-in-up" style="--stagger:2">{subtitle}</p>}
-      <div class="hero-actions flex flex-wrap gap-3 mt-8 animate-fade-in-up" style="--stagger:3">
-        {primaryCTA && <Button href={primaryCTA.link} size="lg">{primaryCTA.text}</Button>}
-        {secondaryCTA && <Button href={secondaryCTA.link} variant="secondary" size="lg">{secondaryCTA.text}</Button>}
-      </div>
-      <p class="hero-location">Santo Domingo, República Dominicana</p>
-    </div>
-    <aside class="focus-panel animate-fade-in-up" style="--stagger:3" aria-labelledby="focus-panel-title">
-      <div class="focus-panel-heading">
-        <span class="eyebrow">Del diseño al despliegue</span>
-        <span class="focus-symbol" aria-hidden="true">{ '{ }' }</span>
-      </div>
-      <h2 id="focus-panel-title">Desarrollo con visión de sistema.</h2>
-      <dl class="focus-areas">
-        {areas.map(area => (
-          <div class="focus-area">
-            <div><dt>{area.title}</dt><dd>{area.detail}</dd></div>
-            <TechTag name={area.technology} icon={area.icon} size="sm" />
-          </div>
-        ))}
-      </dl>
-      <p class="focus-panel-note">Aprendizaje continuo, proyectos propios y fundamentos de ingeniería.</p>
-    </aside>
+<section class="home-hero container-main" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Ingeniería en Sistemas · UNAPEC</p>
+    <h1 id="hero-title" class="hero-title">José <em>Familia<svg viewBox="0 0 320 19" aria-hidden="true">
+      <path d="M3 15Q139 -3 317 7Q230 4 61 17Q160 6 279 6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    </svg></em></h1>
+    <p class="hero-description">Diseño y desarrollo aplicaciones web y de escritorio. En mis proyectos exploro qué pasa después de hacer clic, desde la primera petición hasta el registro en la base de datos.</p>
+    <p class="hero-location">Estudio Ingeniería en Sistemas Computacionales en UNAPEC, en Santo Domingo, República Dominicana.</p>
+    <nav class="hero-actions" aria-label="Trabajo y formación">
+      <a href="/proyectos">Ver proyectos <span aria-hidden="true">↗</span></a>
+      <a href="/cv">Mi CV</a>
+    </nav>
   </div>
+  <figure class="plate">
+    <svg viewBox="0 0 410 360" role="img" aria-label="Vista en capas de una interfaz, su lógica y el almacenamiento de datos">
+      <defs>
+        <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+          <path d="M0 0V4" stroke="currentColor" stroke-width="1.4"/>
+        </pattern>
+        <g id="sheet" stroke-linejoin="round">
+          <path d="M29 92v10l176 82 176-82V92L205 174Z" fill="url(#hatch)"/>
+          <path d="M29 92 205 10 381 92 205 174Z" fill="var(--paper)"/>
+        </g>
+      </defs>
+      <g stroke="currentColor" stroke-width="1.5" fill="none">
+        <use href="#sheet" y="162"/>
+        <g transform="matrix(.88 .41 -.88 .41 205 186)">
+          {Array.from({length: 6}, (_,i) => <path d={`M12 ${i*24}h140v16H12Z`} fill={i===4?'var(--rust)':'url(#hatch)'}/>)}
+        </g>
+        <use href="#sheet" y="81"/>
+        <g transform="matrix(.88 .41 -.88 .41 205 105)" stroke="var(--rust)" stroke-width="3">
+          {[24,52,80,108,136].map(x => <path d={`M${x} 0v36L80 80l${x-80} 44v36`}/>)}
+          <path d="M52 52h56v56H52Z" fill="var(--rust)"/>
+        </g>
+        <use href="#sheet"/>
+        <g transform="matrix(.88 .41 -.88 .41 205 23)">
+          <path d="M0 0H168V168H0ZM0 24H168M52 24V168"/>
+          {[10,20,30].map(x => <circle cx={x} cy="12" r="3" fill="var(--rust)" stroke="none"/>)}
+          {[44,60,76,92].map(y => <path d={`M10 ${y}h30`} stroke-width="3"/>)}
+          <path d="M65 40h88v62H65Z" fill="url(#hatch)"/>
+          <path d="M65 117h88m-88 11h65"/>
+          <path d="M65 139h42v15H65Z" fill="var(--rust)" stroke="none"/>
+        </g>
+        {[29,205,381].map(x => <path d={`M${x} ${x===205?184:102}v174`} stroke-dasharray="3 5"/>)}
+        {[0,81,162].map(y => <circle cx="205" cy={174+y} r="5" fill="var(--rust)" stroke="none"/>)}
+      </g>
+    </svg>
+    <figcaption>
+      <p class="eyebrow">Fig. 01 &nbsp; / &nbsp; Capas de una aplicación</p>
+      <dl>{layers.map(([label,tech]) => <div><dt>{label}</dt><dd>{tech}</dd></div>)}</dl>
+    </figcaption>
+  </figure>
 </section>

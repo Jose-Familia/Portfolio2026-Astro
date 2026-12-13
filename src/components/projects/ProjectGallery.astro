@@ -1,12 +1,13 @@
 ---
-export interface Props { images: string[]; projectName: string; imageType?: 'captura' | 'diagrama'; }
-const { images, projectName, imageType = 'captura' } = Astro.props;
+export interface Props { captions?: string[]; images: string[]; projectName: string; imageType?: 'captura' | 'diagrama'; }
+const { captions = [], images, projectName, imageType = 'captura' } = Astro.props;
 ---
 <project-gallery class="block" data-project-name={projectName} data-image-type={imageType}>
   <div class="grid gap-4 sm:grid-cols-2">
     {images.map((image, index) => (
-      <button type="button" class="group overflow-hidden rounded-xl border border-line cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" data-gallery-image={image} aria-label={`Ampliar ${imageType} ${index + 1} de ${projectName}`}>
-        <img src={image} alt={`${projectName}, ${imageType} ${index + 1}`} class:list={['w-full aspect-video transition-transform duration-300 group-hover:scale-[1.02]', imageType === 'diagrama' ? 'object-contain bg-white p-3' : 'object-cover']} loading="lazy" />
+      <button type="button" class="group overflow-hidden rounded-xl border border-line cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" data-gallery-image={image} data-caption={captions[index]} aria-label={`Ampliar ${imageType} ${index + 1} de ${projectName}${captions[index] ? " · " + captions[index] : ""}`}>
+        <img src={image} alt={captions[index] || `${projectName}, ${imageType} ${index + 1}`} class:list={['w-full aspect-video transition-transform duration-300 group-hover:scale-[1.02]', imageType === 'diagrama' ? 'object-contain bg-white p-3' : 'object-cover']} loading="lazy" />
+        {captions[index] && <span class="block px-4 py-3 text-left text-sm font-medium">{captions[index]}</span>}
       </button>
     ))}
   </div>
@@ -36,8 +37,9 @@ const { images, projectName, imageType = 'captura' } = Astro.props;
       const show = (index: number) => {
         current = (index + buttons.length) % buttons.length;
         image.src = buttons[current].dataset.galleryImage!;
-        image.alt = `${this.dataset.projectName}, ${this.dataset.imageType}, ${current + 1}`;
-        this.querySelector('[data-gallery-caption]')!.textContent = `${this.dataset.projectName} · ${current + 1} / ${buttons.length}`;
+        const caption = buttons[current].dataset.caption;
+        image.alt = caption || `${this.dataset.projectName}, ${this.dataset.imageType}, ${current + 1}`;
+        this.querySelector('[data-gallery-caption]')!.textContent = `${caption || this.dataset.projectName} · ${current + 1} / ${buttons.length}`;
       };
       buttons.forEach((button, index) => button.addEventListener('click', () => {
         trigger = button; show(index); dialog.showModal();

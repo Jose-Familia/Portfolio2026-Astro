@@ -19,16 +19,11 @@ const technologies = [
 ];
 ---
 <BaseLayout title="Inicio">
-  <Hero
-    title="Diseño y desarrollo"
-    subtitle="Soy José Familia, estudiante de Ingeniería en Sistemas Computacionales en UNAPEC. Construyo aplicaciones web y de escritorio, y profundizo en backend, datos y cloud."
-    primaryCTA={{text:'Explorar proyectos',link:'/proyectos'}}
-    secondaryCTA={{text:'Ver mi CV',link:'/cv'}}
-  />
+  <Hero />
   <div class="container-main">
     <nav class="portfolio-overview" aria-label="Explorar el portfolio">
       <a href="/proyectos"><span class="overview-value">{allProjects.length} proyectos</span><span>Código y decisiones técnicas</span></a>
-      <a href="/blog"><span class="overview-value">{posts.length} artículos</span><span>Apuntes para construir mejor</span></a>
+      <a href="/blog"><span class="overview-value">{posts.length} artículos</span><span>Notas de ingeniería</span></a>
       <a href="/sobre-mi#formacion"><span class="overview-value">UNAPEC</span><span>Ingeniería en Sistemas</span></a>
       <a href="/sobre-mi#certificaciones"><span class="overview-value">{aboutContent.es.certifications.length} credenciales</span><span>Desarrollo y bases de datos</span></a>
     </nav>
@@ -36,10 +31,10 @@ const technologies = [
   <section id="about" class="editorial-section">
     <div class="container-main">
       <div class="intro-grid">
-        <div class="animate-fade-in-up"><p class="eyebrow mb-5">Formación y enfoque</p><h2 class="section-display">Entender el sistema.<br /><span class="text-accent-ink">Cuidar cada detalle.</span></h2></div>
+        <div class="animate-fade-in-up"><p class="eyebrow mb-5">Formación y enfoque</p><h2 class="section-display">Del código<br /><span class="text-accent-ink">al despliegue.</span></h2></div>
         <div class="intro-copy animate-fade-in-up">
-          <p>Mi formación en Ingeniería en Sistemas Computacionales es el punto de partida. Me interesa diseñar aplicaciones útiles y comprender cómo se conectan sus interfaces, su lógica y sus datos.</p>
-          <p>Aprendo construyendo: proyectos web y de escritorio, práctica en backend y exploración de cloud e infraestructura. Documento las decisiones, los problemas y lo que descubro en el camino.</p>
+          <p>¿Qué ocurre si un lector de carnets pierde la conexión justo cuando un estudiante entra al aula? En mi diseño de registro IoT, esa pregunta me llevó a estudiar cómo reintentar una lectura sin duplicar la asistencia.</p>
+          <p>En mi laboratorio de infraestructura practico con una aplicación Next.js. La empaqueto con Docker y uso Terraform para describir cómo debe ejecutarse en Minikube.</p>
           <a href="/sobre-mi" class="editorial-link">Formación, experiencia y habilidades</a>
         </div>
       </div>
@@ -50,10 +45,10 @@ const technologies = [
     <section class="editorial-section" aria-labelledby="selected-projects-title">
       <div class="container-main">
         <header class="editorial-section-heading animate-fade-in-up">
-          <div><p class="eyebrow mb-4">Del problema a la implementación</p><h2 id="selected-projects-title" class="section-display">Proyectos seleccionados</h2></div>
+          <div><p class="eyebrow mb-4">Diseños y laboratorios</p><h2 id="selected-projects-title" class="section-display">Proyectos seleccionados</h2></div>
           <a href="/proyectos" class="editorial-link">Ver todos los proyectos</a>
         </header>
-        <div class="grid md:grid-cols-2 gap-8">
+        <div class="project-ledger">
           {featuredProjects.map((project,index)=>(
             <a href={`/proyectos/${project.slug}`} class="home-project group animate-fade-in-up" style={`--stagger:${index}`}>
               <div class="home-project-cover" class:list={{'home-project-cover-diagram': project.data.status === 'design-only'}}>{project.data.thumbnail && <img src={project.data.thumbnail} alt={`Vista previa de ${project.data.title}`} width="1440" height="900" loading="lazy" decoding="async" />}</div>
@@ -81,7 +76,7 @@ const technologies = [
     </section>
   )}
   <section class="contact-band" aria-labelledby="home-contact-title"><div class="container-main contact-band-grid">
-    <div><p class="eyebrow mb-5">Conversemos</p><h2 id="home-contact-title" class="section-display">Las buenas ideas<br />empiezan con <span class="text-accent-ink">una conversación.</span></h2></div>
+    <div><p class="eyebrow mb-5">Conversemos</p><h2 id="home-contact-title" class="section-display">¿En qué estás<br /><span class="text-accent-ink">trabajando?</span></h2></div>
     <div><p>Me interesan las colaboraciones y oportunidades en desarrollo de aplicaciones, backend y cloud. Cuéntame qué estás construyendo.</p><div class="flex flex-wrap gap-3 mt-7"><Button href="/contacto" size="lg">Hablemos de tu proyecto</Button><a href="mailto:familiajoserene@gmail.com" class="editorial-link self-center">Enviar email</a></div></div>
   </div></section>
 </BaseLayout>

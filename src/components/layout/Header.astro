@@ -21,7 +21,7 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="main-header">
-  <div class="glass">
+  <div class="masthead">
     <nav class="container-main flex items-center justify-between h-16 md:h-20" aria-label="Navegación principal">
       <!-- Logo -->
       <a
@@ -95,10 +95,10 @@ const currentPath = Astro.url.pathname;
     role="dialog"
   >
     <!-- Overlay -->
-    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="mobile-menu-overlay"></div>
+    <div class="absolute inset-0 bg-black/50" id="mobile-menu-overlay"></div>
     
     <!-- Panel -->
-    <div class="absolute right-0 top-0 h-full w-64 bg-surface shadow-xl transform translate-x-full transition-transform duration-[240ms]" id="mobile-menu-panel">
+    <div class="absolute right-0 top-0 h-full w-64 bg-surface border-l border-line transform translate-x-full transition-transform duration-[240ms]" id="mobile-menu-panel">
       <div class="flex items-center justify-between p-4 border-b border-line">
         <span class="font-semibold">Menú</span>
         <button
@@ -148,7 +148,6 @@ const currentPath = Astro.url.pathname;
     cleanup?.();
     const controller = new AbortController();
     const { signal } = controller;
-    const header = document.getElementById('main-header');
     const button = document.getElementById('mobile-menu-button');
     const close = document.getElementById('mobile-menu-close');
     const menu = document.getElementById('mobile-menu');
@@ -199,10 +198,7 @@ const currentPath = Astro.url.pathname;
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     }, { signal });
-    const onScroll = () => header?.classList.toggle('shadow-soft', scrollY > 80);
-    window.addEventListener('scroll', onScroll, { passive: true, signal });
     window.addEventListener('resize', () => { if (innerWidth >= 1024) closeMenu(); }, { signal });
-    onScroll();
     cleanup = () => { controller.abort(); clearTimeout(timer); release(); };
   });
   document.addEventListener('astro:before-swap', () => cleanup?.());

@@ -1,5 +1,5 @@
 export type Theme = 'light' | 'dark';
-export const themeColors: Record<Theme, string> = { light: '#f7f9fc', dark: '#0e1117' };
+export const themeColors: Record<Theme, string> = { light: '#f6f1e5', dark: '#201e19' };
 const isTheme = (value: unknown): value is Theme => value === 'light' || value === 'dark';
 export function resolveTheme(preference: unknown, systemDark: boolean): Theme {
   return isTheme(preference) ? preference : systemDark ? 'dark' : 'light';

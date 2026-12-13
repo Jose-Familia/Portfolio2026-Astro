@@ -16,6 +16,7 @@ export interface Props {
   description: string;
   slug: string;
   thumbnail?: string;
+  imageCaptions?: string[];
   images?: string[];
   technologies: string[];
   tags: string[];
@@ -36,6 +37,7 @@ const {
   description,
   slug,
   thumbnail,
+  imageCaptions,
   images = [],
   technologies,
   tags,
@@ -226,7 +228,7 @@ const statusColors = {
     {images.length > 0 && (
       <section class="container-main mt-16">
         <h2 class="text-2xl font-semibold mb-8">{status === 'design-only' ? 'Diagramas de arquitectura' : 'Galería'}</h2>
-        <ProjectGallery images={images} projectName={title} imageType={status === 'design-only' ? 'diagrama' : 'captura'} />
+        <ProjectGallery captions={imageCaptions} images={images} projectName={title} imageType={status === 'design-only' ? 'diagrama' : 'captura'} />
       </section>
     )}
     
